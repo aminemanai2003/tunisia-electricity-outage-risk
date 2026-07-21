@@ -6,6 +6,13 @@ title: "Scenarios"
 
 The scenario page uses hypothetical public-safe profiles. Results are labelled as illustrative payout scenarios, not insurance quotes.
 
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+scenarios <- readr::read_csv("artifacts/public/scenario_output.csv", show_col_types = FALSE)
+```
+
 Inputs:
 
 - turnover in TND;
@@ -20,3 +27,10 @@ Formula:
 `q * min(max(k * S * Y - d, 0), L)`
 
 The repository includes `artifacts/public/scenario_presets.csv` as a visible contract for the public scenario inputs.
+
+## Demo scenario outputs
+
+```{r}
+#| echo: false
+knitr::kable(scenarios, digits = 3)
+```

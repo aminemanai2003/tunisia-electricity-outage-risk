@@ -1,0 +1,5 @@
+profile_id,profile_label,turnover_tnd,claim_conversion_factor,deductible_tnd,limit_tnd,coinsurance,outage_stress,assumed_loss_ratio,expected_economic_loss_tnd,expected_scenario_payout_tnd
+manufacturing_20_employees,Manufacturing firm - 20 employees,500000,0.25,1000,25000,0.80,baseline,0.015,7500,700
+manufacturing_20_employees,Manufacturing firm - 20 employees,500000,0.50,5000,75000,1.00,moderate,0.020,10000,0
+services_50_employees,Services firm - 50 employees,1500000,0.25,1000,25000,0.80,baseline,0.015,22500,3700
+services_50_employees,Services firm - 50 employees,1500000,1.00,5000,75000,1.00,severe,0.030,45000,40000

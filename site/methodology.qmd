@@ -11,3 +11,15 @@ The modelling contract is:
 The main model is a transparent GLM chain. XGBoost is only attempted if effective sample size, positive-event counts and calibration checks are strong enough.
 
 The goal is not to look flashy. The goal is to look actuarially reliable.
+
+## Model promotion rule
+
+The GLM remains the published model unless a challenger improves weighted Brier score with uncertainty and keeps acceptable calibration. If the data are too sparse, the correct AI decision is a documented no-go.
+
+## Validation hierarchy
+
+1. Data contract checks before modelling.
+2. Per-wave descriptive estimates for the WBES population.
+3. Group-aware validation for model-based predictions.
+4. Payout monotonicity tests for the scenario transform.
+5. Public disclosure scan before publication.

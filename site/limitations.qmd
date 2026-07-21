@@ -7,3 +7,7 @@ title: "Limits"
 This project does not prove fault, liability or compensation eligibility. It does not estimate household device damage. It does not create a commercial insurance tariff.
 
 The first version models self-reported economic losses for the WBES business population only. Real claim pricing would require event-level claims, policy exposure, contract wording, accepted/rejected status and repair or business-interruption amounts.
+
+## Demo-mode warning
+
+The public artifacts currently committed to the repository are demo outputs. They validate the pipeline shape and communication design. They must be replaced by disclosure-safe outputs from the restricted WBES pipeline before any LinkedIn post claims empirical findings.

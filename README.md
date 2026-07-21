@@ -2,6 +2,8 @@
 
 Actuarial portfolio project on self-reported economic losses associated with electricity interruptions for formal Tunisian businesses.
 
+Site: https://aminemanai2003.github.io/tunisia-electricity-outage-risk/
+
 This repository is built for a France/Tunisia-first actuarial recruiting audience. The main report is planned in French, with an English executive summary and a bilingual README so international recruiters can still evaluate the work.
 
 ## Project question
@@ -46,7 +48,19 @@ Le rapport principal sera en francais, avec un resume executif en anglais.
 
 ## Current implementation status
 
-The repository currently contains the reproducible architecture, data contracts, modelling functions, payout logic, report/site shells, tests and CI skeleton. Full empirical results require the local restricted WBES files and an R/Quarto installation.
+The repository currently contains the reproducible architecture, data contracts, modelling functions, payout logic, report/site shells, tests, demo public artifacts, CI and GitHub Pages deployment.
+
+The committed CSVs under `artifacts/public/` are demo outputs for portfolio structure and CI validation. Full empirical results require the local restricted WBES files and an R/Quarto installation.
+
+## Recruiter reading path
+
+1. Read this README.
+2. Open the static site.
+3. Scan the methodology and limitations pages.
+4. Review the report shell and public artifact contract.
+5. Inspect the R functions and tests.
+
+The current repository is intentionally honest about its stage: it is an end-to-end reproducible implementation shell with demo artifacts, ready to receive restricted WBES data for final empirical analysis.
 
 ## Independence statement
 

@@ -1,0 +1,8 @@
+metric,value
+effective_n,188.3
+outage_events,120
+positive_loss_events,48
+min_required_glm_events,100
+glm_occurrence_allowed,TRUE
+glm_severity_allowed,FALSE
+ml_challenger_allowed,FALSE

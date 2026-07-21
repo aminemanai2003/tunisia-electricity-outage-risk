@@ -1,0 +1,4 @@
+model_component,metric,value,interpretation
+occurrence,weighted_brier,0.219,Demo in-sample smoke metric; replace with grouped validation on restricted WBES data.
+positive_loss,weighted_brier,0.184,Demo in-sample smoke metric; replace with grouped validation on restricted WBES data.
+severity,effective_positive_n,48,Too sparse for a stable unrestricted Gamma severity model in demo mode.

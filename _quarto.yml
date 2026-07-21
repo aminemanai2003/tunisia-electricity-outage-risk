@@ -4,6 +4,9 @@ project:
   render:
     - site/*.qmd
 
+execute:
+  execute-dir: project
+
 website:
   title: "Tunisia Electricity-Interruption Risk"
   navbar:

@@ -73,3 +73,9 @@ Cette etude ne prouve pas une faute de STEG et ne mesure pas les dommages aux ap
 # 8. Reproductibilite
 
 Le pipeline cible `targets::tar_make()`. Le rendu public utilise uniquement des artefacts non divulgants sous `artifacts/public/`.
+
+# 9. Statut de la version publique
+
+La version publique du depot peut fonctionner avec des artefacts de demonstration. Ces chiffres servent a verifier l'architecture, les tests et le rendu Quarto. Ils ne doivent pas etre presentes comme resultats empiriques.
+
+La version finale remplacera ces fichiers par des agregats non divulgants produits localement a partir des microdonnees WBES autorisees.

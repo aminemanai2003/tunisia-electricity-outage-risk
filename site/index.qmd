@@ -6,6 +6,14 @@ title: "Overview"
 
 Independent actuarial portfolio study on self-reported economic losses associated with electricity interruptions for formal Tunisian businesses.
 
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+descriptives <- readr::read_csv("artifacts/public/descriptive_estimates.csv", show_col_types = FALSE)
+sample_gate <- readr::read_csv("artifacts/public/sample_gate.csv", show_col_types = FALSE)
+```
+
 ## What this project shows
 
 - survey-weighted evidence by WBES wave;
@@ -13,6 +21,18 @@ Independent actuarial portfolio study on self-reported economic losses associate
 - transparent payout scenarios, not a commercial premium;
 - a documented AI challenger gate;
 - French/Tunisia-first communication with international readability.
+
+## Demo evidence snapshot
+
+```{r}
+#| echo: false
+knitr::kable(descriptives, digits = 3)
+```
+
+```{r}
+#| echo: false
+knitr::kable(sample_gate)
+```
 
 ## Public boundary
 
