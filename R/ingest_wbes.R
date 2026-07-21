@@ -1,5 +1,8 @@
-list_wbes_files <- function(wbes_raw_dir) {
+list_wbes_files <- function(wbes_raw_dir, allow_empty = FALSE) {
   if (!dir.exists(wbes_raw_dir)) {
+    if (allow_empty) {
+      return(character())
+    }
     stop(
       "WBES raw directory not found: ",
       wbes_raw_dir,
@@ -16,10 +19,22 @@ list_wbes_files <- function(wbes_raw_dir) {
   )
 
   if (length(files) == 0) {
+    if (allow_empty) {
+      return(character())
+    }
     stop("No WBES files found under ", wbes_raw_dir, ".", call. = FALSE)
   }
 
   files
+}
+
+ingest_wbes_or_demo <- function(paths) {
+  if (length(paths) == 0) {
+    message("No restricted WBES files found; using generated demo data for pipeline smoke tests.")
+    return(build_demo_firm_wave())
+  }
+
+  ingest_wbes(paths)
 }
 
 read_wbes_file <- function(path) {

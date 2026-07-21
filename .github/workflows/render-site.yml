@@ -5,6 +5,15 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -17,5 +26,21 @@ jobs:
           packages: any::testthat, any::checkmate, any::dplyr, any::readr, any::tibble, any::tidyr, any::ggplot2, any::survey, any::targets, any::yaml, any::jsonlite, any::haven, any::lubridate, any::purrr, any::rlang
       - name: Run unit tests
         run: Rscript -e 'testthat::test_dir("tests/testthat")'
+      - name: Build demo public artifacts
+        run: Rscript scripts/build_demo_artifacts.R
       - name: Render Quarto site
         run: quarto render
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: _site
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: render
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

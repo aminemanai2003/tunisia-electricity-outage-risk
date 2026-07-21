@@ -17,3 +17,7 @@ Independent actuarial portfolio study on self-reported economic losses associate
 ## Public boundary
 
 Raw WBES microdata are restricted and stay local. This site is designed to render from public-safe aggregate artifacts only.
+
+## Demo status
+
+Until the restricted WBES files are added locally, CI builds demo public artifacts from synthetic data. Demo values are for pipeline validation and portfolio structure only; they are not empirical findings.

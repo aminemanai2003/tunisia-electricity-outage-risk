@@ -18,3 +18,5 @@ Inputs:
 Formula:
 
 `q * min(max(k * S * Y - d, 0), L)`
+
+The repository includes `artifacts/public/scenario_presets.csv` as a visible contract for the public scenario inputs.

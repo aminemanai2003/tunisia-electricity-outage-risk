@@ -1,0 +1,11 @@
+source("R/config.R")
+source("R/data_contracts.R")
+source("R/build_features.R")
+source("R/fit_actuarial_models.R")
+source("R/model_gate.R")
+source("R/payout.R")
+source("R/public_artifacts.R")
+source("R/validate_models.R")
+source("R/demo_data.R")
+
+write_demo_artifacts()
