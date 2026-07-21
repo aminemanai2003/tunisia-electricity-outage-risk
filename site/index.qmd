@@ -10,8 +10,8 @@ Independent actuarial portfolio study on self-reported economic losses associate
 #| echo: false
 #| message: false
 #| warning: false
-descriptives <- readr::read_csv("artifacts/public/descriptive_estimates.csv", show_col_types = FALSE)
-sample_gate <- readr::read_csv("artifacts/public/sample_gate.csv", show_col_types = FALSE)
+descriptives <- readr::read_csv("../artifacts/public/descriptive_estimates.csv", show_col_types = FALSE)
+sample_gate <- readr::read_csv("../artifacts/public/sample_gate.csv", show_col_types = FALSE)
 ```
 
 ## What this project shows

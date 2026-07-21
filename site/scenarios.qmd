@@ -10,7 +10,7 @@ The scenario page uses hypothetical public-safe profiles. Results are labelled a
 #| echo: false
 #| message: false
 #| warning: false
-scenarios <- readr::read_csv("artifacts/public/scenario_output.csv", show_col_types = FALSE)
+scenarios <- readr::read_csv("../artifacts/public/scenario_output.csv", show_col_types = FALSE)
 ```
 
 Inputs:
