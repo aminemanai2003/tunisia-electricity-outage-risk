@@ -1,0 +1,31 @@
+Package: stegOutageRisk
+Title: Tunisia Electricity-Interruption Risk Portfolio Project
+Version: 0.1.0
+Authors@R: person("Amine", "Manai", email = "amine.manai@esprit.tn", role = c("aut", "cre"))
+Description: Reproducible actuarial modelling architecture for electricity-interruption economic-loss scenarios in Tunisia.
+License: MIT
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.3)
+Imports:
+    checkmate,
+    dplyr,
+    ggplot2,
+    haven,
+    jsonlite,
+    lubridate,
+    purrr,
+    readr,
+    rlang,
+    survey,
+    targets,
+    tibble,
+    tidyr,
+    yaml
+Suggests:
+    MASS,
+    quarto,
+    testthat (>= 3.0.0),
+    xgboost
+Config/testthat/edition: 3

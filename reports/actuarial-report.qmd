@@ -1,0 +1,75 @@
+---
+title: "Des coupures aux pertes economiques"
+subtitle: "Modelisation actuarielle des interruptions d'electricite pour les entreprises tunisiennes formelles"
+author: "Amine Manai"
+date: today
+format:
+  html:
+    toc: true
+  pdf:
+    toc: true
+lang: fr
+---
+
+# Executive Summary
+
+This independent portfolio study asks whether electricity-interruption losses for formal Tunisian businesses can be modelled actuarially. The analysis is designed around the World Bank Enterprise Survey, with a transparent conditional model chain and explicit payout scenarios. It does not claim to estimate STEG liability, household damage, compensation eligibility or a commercial insurance premium.
+
+# Resume executif
+
+Ce rapport etudie les pertes economiques auto-declarees associees aux interruptions d'electricite pour les entreprises tunisiennes formelles. L'objectif est actuariel: definir le risque, construire une base propre, separer frequence et severite, valider les modeles et communiquer les limites.
+
+# 1. Contexte et question
+
+La question principale est:
+
+> Peut-on modeliser actuariellement les pertes liees aux interruptions d'electricite pour les entreprises tunisiennes formelles?
+
+La version 1 reste prudente. Les donnees disponibles decrivent des pertes economiques auto-declarees, pas des sinistres verifies par un assureur.
+
+# 2. Population et donnees
+
+La population d'inference est celle de l'enquete WBES: entreprises privees formelles, non agricoles, dans les secteurs eligibles, avec au moins cinq employes.
+
+Les donnees brutes WBES restent locales. Les artefacts publics sont agreges et non divulgants.
+
+# 3. Contrat analytique
+
+Le modele suit la chaine:
+
+$$
+P(\\text{coupure}) \\times P(\\text{perte positive} \\mid \\text{coupure}) \\times E(Y \\mid Y > 0, \\text{coupure})
+$$
+
+ou `Y` est le ratio de perte economique auto-declaree.
+
+# 4. Methodologie actuarielle
+
+La premiere etape decrit le risque par vague d'enquete avec les poids officiels. La deuxieme etape ajuste des GLM simples et interpretable. Le challenger IA, s'il est eligible, doit battre le GLM sur score de Brier pondere et calibration.
+
+# 5. Scenarios de paiement illustratifs
+
+La transformation de perte economique en paiement est volontairement explicite:
+
+$$
+q \\times \\min(\\max(k \\times S \\times Y - d, 0), L)
+$$
+
+avec `S` le chiffre d'affaires, `k` un facteur de conversion non estime, `d` la franchise, `L` la limite et `q` la quotite assuree.
+
+# 6. Validation
+
+Les resultats finaux doivent separer:
+
+- incertitude de sondage;
+- incertitude des parametres;
+- incertitude predictive;
+- limites liees aux donnees auto-declarees.
+
+# 7. Limites
+
+Cette etude ne prouve pas une faute de STEG et ne mesure pas les dommages aux appareils des menages. Une phase assurantielle complete necessiterait des donnees de sinistres, d'exposition, de contrats et de gestion.
+
+# 8. Reproductibilite
+
+Le pipeline cible `targets::tar_make()`. Le rendu public utilise uniquement des artefacts non divulgants sous `artifacts/public/`.

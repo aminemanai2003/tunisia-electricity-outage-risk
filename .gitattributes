@@ -1,0 +1,10 @@
+*.R text eol=lf
+*.Rprofile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.qmd text eol=lf
+*.csv text eol=lf
+*.bib text eol=lf
+DESCRIPTION text eol=lf
+LICENSE text eol=lf

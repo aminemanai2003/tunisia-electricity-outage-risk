@@ -1,0 +1,19 @@
+---
+title: "Overview"
+---
+
+# Tunisia Electricity-Interruption Risk
+
+Independent actuarial portfolio study on self-reported economic losses associated with electricity interruptions for formal Tunisian businesses.
+
+## What this project shows
+
+- survey-weighted evidence by WBES wave;
+- a conditional actuarial GLM chain;
+- transparent payout scenarios, not a commercial premium;
+- a documented AI challenger gate;
+- French/Tunisia-first communication with international readability.
+
+## Public boundary
+
+Raw WBES microdata are restricted and stay local. This site is designed to render from public-safe aggregate artifacts only.

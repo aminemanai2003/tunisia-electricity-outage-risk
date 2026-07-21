@@ -1,0 +1,25 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Tunisia Electricity-Interruption Risk"
+  navbar:
+    left:
+      - href: site/index.qmd
+        text: Overview
+      - href: site/methodology.qmd
+        text: Methodology
+      - href: site/scenarios.qmd
+        text: Scenarios
+      - href: site/limitations.qmd
+        text: Limits
+    right:
+      - href: reports/actuarial-report.qmd
+        text: Report
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true

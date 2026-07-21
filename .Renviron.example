@@ -1,0 +1,4 @@
+WBES_RAW_DIR=data/raw/wbes
+ERA5_CACHE_DIR=data/raw/era5
+PUBLIC_ARTIFACT_DIR=artifacts/public
+PROJECT_VERSION=0.1.0

@@ -1,0 +1,20 @@
+---
+title: "Scenarios"
+---
+
+# Scenario Comparisons
+
+The scenario page uses hypothetical public-safe profiles. Results are labelled as illustrative payout scenarios, not insurance quotes.
+
+Inputs:
+
+- turnover in TND;
+- claim-conversion factor `k`;
+- deductible in TND;
+- limit in TND;
+- coinsurance;
+- outage stress preset.
+
+Formula:
+
+`q * min(max(k * S * Y - d, 0), L)`

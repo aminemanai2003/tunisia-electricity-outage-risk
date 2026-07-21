@@ -1,0 +1,13 @@
+---
+title: "Methodology"
+---
+
+# Methodology
+
+The modelling contract is:
+
+`P(outage) * P(loss > 0 | outage) * E(loss ratio | loss > 0, outage)`.
+
+The main model is a transparent GLM chain. XGBoost is only attempted if effective sample size, positive-event counts and calibration checks are strong enough.
+
+The goal is not to look flashy. The goal is to look actuarially reliable.

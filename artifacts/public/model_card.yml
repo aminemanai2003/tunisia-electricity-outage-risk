@@ -1,0 +1,11 @@
+project: tunisia-electricity-interruption-risk
+version: 0.1.0
+status: scaffold
+population: formal_private_non_agricultural_establishments_5plus_employees
+primary_outcome: self_reported_economic_loss_ratio_associated_with_electricity_interruptions
+not_a: [insurance_quote, legal_liability_model, steg_fault_model, compensation_eligibility_assessment]
+language_strategy:
+  report: french
+  executive_summary: english
+  readme: bilingual
+validation_status: pending_restricted_data_and_r_quarto_installation
