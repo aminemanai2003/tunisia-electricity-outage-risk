@@ -18,6 +18,7 @@ Imports:
     lubridate,
     purrr,
     readr,
+    rmarkdown,
     rlang,
     survey,
     targets,
