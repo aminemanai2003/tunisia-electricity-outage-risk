@@ -1,3 +1,25 @@
+select_preferred_wbes_files <- function(files) {
+  if (length(files) == 0) {
+    return(files)
+  }
+
+  normalized <- tolower(gsub("\\\\", "/", files))
+  panel_2013_2020_2024 <- grepl("2013_2020_2024|2013-2020-2024", normalized) &
+    grepl("panel", normalized) &
+    grepl("\\.dta$", normalized)
+
+  if (any(panel_2013_2020_2024)) {
+    return(files[panel_2013_2020_2024][[1]])
+  }
+
+  panel_files <- grepl("panel", normalized) & grepl("\\.dta$", normalized)
+  if (any(panel_files)) {
+    return(files[panel_files][[1]])
+  }
+
+  unique(files)
+}
+
 list_wbes_files <- function(wbes_raw_dir, allow_empty = FALSE) {
   if (!dir.exists(wbes_raw_dir)) {
     if (allow_empty) {
@@ -15,6 +37,7 @@ list_wbes_files <- function(wbes_raw_dir, allow_empty = FALSE) {
     wbes_raw_dir,
     pattern = "\\.(dta|sav|csv|rds)$",
     full.names = TRUE,
+    recursive = TRUE,
     ignore.case = TRUE
   )
 
@@ -25,7 +48,7 @@ list_wbes_files <- function(wbes_raw_dir, allow_empty = FALSE) {
     stop("No WBES files found under ", wbes_raw_dir, ".", call. = FALSE)
   }
 
-  files
+  select_preferred_wbes_files(files)
 }
 
 ingest_wbes_or_demo <- function(paths) {

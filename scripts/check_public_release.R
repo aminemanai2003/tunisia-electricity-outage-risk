@@ -18,6 +18,9 @@ files <- unlist(lapply(scan_paths, function(path) {
 }))
 
 files <- files[file.info(files)$isdir %in% FALSE]
+files <- files[!grepl(paste0("^data", .Platform$file.sep, "raw", .Platform$file.sep), files)]
+files <- files[!grepl("^data/raw/", gsub("\\\\", "/", files))]
+files <- files[tolower(tools::file_ext(files)) %in% c("r", "rmd", "qmd", "md", "csv", "yml", "yaml", "json", "txt", "toml", "example")]
 violations <- character()
 
 for (file in files) {

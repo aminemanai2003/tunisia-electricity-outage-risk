@@ -1,4 +1,9 @@
 model_component,metric,value,interpretation
-occurrence,weighted_brier,0.219,Demo in-sample smoke metric; replace with grouped validation on restricted WBES data.
-positive_loss,weighted_brier,0.184,Demo in-sample smoke metric; replace with grouped validation on restricted WBES data.
-severity,effective_positive_n,48,Too sparse for a stable unrestricted Gamma severity model in demo mode.
+outage_any,grouped_cv_weighted_brier,0.15621,Lower is better; grouped by panel firm where possible.
+outage_any,prevalence_benchmark_weighted_brier,0.17768,Baseline using only the weighted portfolio prevalence.
+outage_any,grouped_cv_auc,0.71213,Discrimination check; not used alone for model promotion.
+positive_loss,grouped_cv_weighted_brier,0.21494,Lower is better; grouped by panel firm where possible.
+positive_loss,prevalence_benchmark_weighted_brier,0.22119,Baseline using only the weighted portfolio prevalence.
+positive_loss,grouped_cv_auc,0.64346,Discrimination check; not used alone for model promotion.
+severity,positive_loss_rows,210.0,Severity model is intentionally simple until claim-level/event-level data exist.
+severity,weighted_mean_positive_loss_ratio,0.04905,Conditional severity proxy used for public scenario calibration.

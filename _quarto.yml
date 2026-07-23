@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - site/*.qmd
+    - reports/actuarial-report.qmd
 
 execute:
   execute-dir: project

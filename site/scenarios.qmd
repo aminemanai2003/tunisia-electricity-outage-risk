@@ -28,7 +28,7 @@ Formula:
 
 The repository includes `artifacts/public/scenario_presets.csv` as a visible contract for the public scenario inputs.
 
-## Demo scenario outputs
+## Scenario outputs
 
 ```{r}
 #| echo: false

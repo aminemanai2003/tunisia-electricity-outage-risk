@@ -2,16 +2,32 @@
 
 ## Primary French post draft
 
-Peut-on modeliser actuariellement les pertes liees aux interruptions d'electricite pour les entreprises tunisiennes?
+Peut-on modéliser actuariellement les pertes liées aux interruptions
+d'électricité pour les entreprises tunisiennes?
 
-J'ai construit un projet de portefeuille actuariel autour de cette question, avec une approche volontairement prudente: donnees WBES, estimation ponderee par vague, chaine GLM conditionnelle, scenarios de paiement explicites et limites tres visibles.
+J'ai construit un projet de portefeuille actuariel autour de cette question à
+partir des données World Bank Enterprise Surveys pour la Tunisie. La démarche
+est volontairement prudente: estimation pondérée par vague, chaîne actuarielle
+conditionnelle, validation groupée, scénarios de paiement explicites et limites
+très visibles.
 
-Le point important: le projet ne pretend pas prouver une faute, estimer une indemnisation reelle ou produire un tarif commercial. Il montre comment transformer un probleme concret en cadre actuariel propre: population, variable cible, hypotheses, validation, incertitude et gouvernance des donnees.
+Exemple de résultat public-safe: dans la vague 2024,
+le taux pondéré d'entreprises déclarant une coupure d'électricité est estimé à
+35.5%. Les scénarios publiés restent
+illustratifs: ils ne sont ni un tarif commercial, ni une preuve de faute, ni
+une estimation d'indemnisation réelle.
 
-Stack: R, targets, survey, GLM, Quarto, GitHub Actions.
+Stack: R/targets pour l'architecture actuarielle, Python pour générer les
+agrégats locaux depuis le fichier Stata WBES, Quarto, GitHub Actions et GitHub
+Pages.
 
-Independent portfolio study; illustrative payout scenarios; not affiliated with STEG or an insurer.
+Independent portfolio study; not affiliated with STEG, the World Bank or an
+insurer.
 
 ## Short English paragraph
 
-This is an actuarial portfolio project on self-reported economic losses associated with electricity interruptions for formal Tunisian businesses. The goal is not to make a commercial tariff, but to show disciplined actuarial modelling, transparent assumptions and honest model-risk communication.
+This is an actuarial portfolio project on self-reported economic losses
+associated with electricity interruptions for formal Tunisian businesses. It
+uses restricted WBES microdata locally and publishes only disclosure-safe
+aggregate artifacts. The goal is disciplined actuarial modelling, not a
+commercial tariff or a compensation claim.

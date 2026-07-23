@@ -1,4 +1,4 @@
-survey_year,raw_n,effective_n,outage_rate_unweighted,positive_loss_rate_unweighted,mean_loss_ratio_pct_unweighted
-2013,80,63.4,0.45,0.17,1.82
-2020,78,60.8,0.49,0.19,2.04
-2024,82,64.1,0.56,0.24,2.38
+survey_year,raw_n,effective_n,outage_rate_unweighted,outage_rate_weighted,positive_loss_rate_unweighted,positive_loss_rate_weighted,mean_loss_ratio_pct_unweighted,expected_loss_ratio_weighted,median_positive_loss_ratio_pct,mean_outage_count_month,mean_outage_duration_hours
+2013,592,288.0,0.1066,0.1159,0.0456,0.0463,0.236,0.00475,1.0,2.7627,5.1556
+2020,615,309.6,0.4262,0.402,0.122,0.0862,0.3325,0.00174,1.1111,2.628,3.3695
+2024,645,261.5,0.3457,0.3547,0.1674,0.1534,0.4791,0.00332,1.2585,1.5928,1.3677

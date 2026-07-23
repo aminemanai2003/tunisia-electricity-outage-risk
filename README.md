@@ -48,9 +48,11 @@ Le rapport principal sera en francais, avec un resume executif en anglais.
 
 ## Current implementation status
 
-The repository currently contains the reproducible architecture, data contracts, modelling functions, payout logic, report/site shells, tests, demo public artifacts, CI and GitHub Pages deployment.
+The repository contains the reproducible architecture, data contracts, modelling functions, payout logic, report/site shells, tests, real public-safe aggregate artifacts, CI and GitHub Pages deployment.
 
-The committed CSVs under `artifacts/public/` are demo outputs for portfolio structure and CI validation. Full empirical results require the local restricted WBES files and an R/Quarto installation.
+The committed CSVs under `artifacts/public/` are aggregate outputs generated locally from the restricted Tunisia WBES 2013-2020-2024 panel file. The raw microdata stay under `data/raw/wbes/`, which is ignored by Git.
+
+Because R and Quarto are not installed on the current Windows workstation, `scripts/build_real_wbes_artifacts.py` is provided as a reproducible local bridge for generating public artifacts from the Stata file. The core project architecture remains R/targets-first for actuarial readability.
 
 ## Recruiter reading path
 
@@ -60,7 +62,7 @@ The committed CSVs under `artifacts/public/` are demo outputs for portfolio stru
 4. Review the report shell and public artifact contract.
 5. Inspect the R functions and tests.
 
-The current repository is intentionally honest about its stage: it is an end-to-end reproducible implementation shell with demo artifacts, ready to receive restricted WBES data for final empirical analysis.
+The current repository is intentionally honest about scope: it contains real aggregate WBES evidence for the portfolio study, but it does not claim legal liability, household device-damage estimation or a commercial tariff.
 
 ## Independence statement
 

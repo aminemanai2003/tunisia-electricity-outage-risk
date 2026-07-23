@@ -1,14 +1,14 @@
 canonical_field,source_candidates,type,description,public_release
 observation_id,generated,string,Internal anonymised firm-wave key,no
-panel_firm_id,panel_firm_id|idstd|id,string,Panel/grouping identifier if available,no
+panel_firm_id,panel_firm_id|panelid|idstd|id,string,Panel/grouping identifier if available,no
 survey_year,survey_year|year,integer,Survey wave year,yes_aggregate_only
-survey_weight,survey_weight|wmedian|weight,double,Official survey weight,yes_aggregate_only
-region,region|a2,factor,Broad region,yes_aggregate_only
+survey_weight,survey_weight|wmedian|wstrict|wweak|weight,double,Official survey weight,yes_aggregate_only
+region,region|a3a|a2|_2024_a2|_2020_a2|_2013_a2,factor,Broad region,yes_aggregate_only
 sector,sector|a4a,factor,Business sector,yes_aggregate_only
-firm_size,firm_size|size,factor,Firm-size band,yes_aggregate_only
+firm_size,firm_size|a6a|a6b|size,factor,Firm-size band,yes_aggregate_only
 outage_any,outage_any|c6,boolean,Reported electricity outage,yes_aggregate_only
 outage_count_month,outage_count_month|c7,double,Reported outage count in reference period,yes_aggregate_only
-outage_duration_hours,outage_duration_hours|c8,double,Reported outage duration,yes_aggregate_only
+outage_duration_hours,outage_duration_hours|c8|_2020_2024_c8a+_2020_2024_c8b/60,double,Reported outage duration,yes_aggregate_only
 generator_owned,generator_owned|c10,boolean,Generator ownership,yes_aggregate_only
 annual_sales,annual_sales|d2|sales,double,Annual sales used only for derived ratios,no
 loss_ratio_pct,loss_ratio_pct|c9a,double,Self-reported economic loss as percent of sales,yes_aggregate_only

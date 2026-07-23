@@ -1,0 +1,15 @@
+check,value
+source_file,Tunisia _2013_2020_2024_.dta
+raw_rows_loaded,1852
+unique_panel_firms,1519
+survey_year_non_missing_rate,1.0
+survey_weight_non_missing_rate,1.0
+region_non_missing_rate,1.0
+sector_non_missing_rate,1.0
+firm_size_non_missing_rate,1.0
+outage_any_non_missing_rate,0.9968
+outage_count_month_non_missing_rate,0.9649
+outage_duration_hours_non_missing_rate,0.2327
+generator_owned_non_missing_rate,0.9978
+annual_sales_non_missing_rate,0.9055
+loss_ratio_pct_non_missing_rate,0.2246

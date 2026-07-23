@@ -1,11 +1,19 @@
 project: tunisia-electricity-interruption-risk
-version: 0.1.0
-status: scaffold
-population: formal_private_non_agricultural_establishments_5plus_employees
-primary_outcome: self_reported_economic_loss_ratio_associated_with_electricity_interruptions
-not_a: [insurance_quote, legal_liability_model, steg_fault_model, compensation_eligibility_assessment]
-language_strategy:
-  report: french
-  executive_summary: english
-  readme: bilingual
-validation_status: pending_restricted_data_and_r_quarto_installation
+version: wbes_panel_glm_chain_v0.2.0
+data_status: restricted_wbes_panel_loaded_locally
+raw_microdata_publication: prohibited
+source_file: Tunisia _2013_2020_2024_.dta
+survey_waves:
+- 2013
+- 2020
+- 2024
+population: Formal Tunisian establishments covered by the World Bank Enterprise Surveys
+  panel.
+model_purpose: Portfolio demonstration of outage occurrence, loss likelihood and illustrative
+  payout scenarios.
+not_for:
+- commercial insurance tariff
+- legal liability claim
+- household device-damage compensation
+- STEG operational attribution
+public_outputs: Aggregate/descriptive and scenario artifacts only.

@@ -12,6 +12,7 @@ Independent actuarial portfolio study on self-reported economic losses associate
 #| warning: false
 descriptives <- readr::read_csv("../artifacts/public/descriptive_estimates.csv", show_col_types = FALSE)
 sample_gate <- readr::read_csv("../artifacts/public/sample_gate.csv", show_col_types = FALSE)
+data_audit <- readr::read_csv("../artifacts/public/data_audit.csv", show_col_types = FALSE)
 ```
 
 ## What this project shows
@@ -22,7 +23,7 @@ sample_gate <- readr::read_csv("../artifacts/public/sample_gate.csv", show_col_t
 - a documented AI challenger gate;
 - French/Tunisia-first communication with international readability.
 
-## Demo evidence snapshot
+## Empirical evidence snapshot
 
 ```{r}
 #| echo: false
@@ -38,6 +39,11 @@ knitr::kable(sample_gate)
 
 Raw WBES microdata are restricted and stay local. This site is designed to render from public-safe aggregate artifacts only.
 
-## Demo status
+## Data status
 
-Until the restricted WBES files are added locally, CI builds demo public artifacts from synthetic data. Demo values are for pipeline validation and portfolio structure only; they are not empirical findings.
+The current public artifacts were produced from the local restricted Tunisia WBES 2013-2020-2024 panel file, then aggregated before publication. The raw firm-level file is intentionally excluded from Git.
+
+```{r}
+#| echo: false
+knitr::kable(data_audit, digits = 3)
+```

@@ -26,8 +26,6 @@ jobs:
           packages: any::testthat, any::checkmate, any::dplyr, any::readr, any::tibble, any::tidyr, any::ggplot2, any::survey, any::targets, any::yaml, any::jsonlite, any::haven, any::knitr, any::rmarkdown, any::lubridate, any::purrr, any::rlang
       - name: Run unit tests
         run: Rscript -e 'testthat::test_dir("tests/testthat")'
-      - name: Build demo public artifacts
-        run: Rscript scripts/build_demo_artifacts.R
       - name: Check public release boundary
         run: Rscript scripts/check_public_release.R
       - name: Render Quarto site

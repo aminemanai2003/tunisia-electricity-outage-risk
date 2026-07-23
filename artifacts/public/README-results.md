@@ -1,13 +1,18 @@
-# Demo Artifact Notes
+# Public Artifact Notes
 
-These public CSVs are demo outputs used to validate the repository architecture and the static site.
+These public files are disclosure-safe aggregate outputs built from the local
+restricted World Bank Enterprise Surveys panel file:
 
-They are not empirical findings. Real results require restricted WBES files placed locally under `data/raw/wbes/`, then a local pipeline run that writes disclosure-safe replacement artifacts.
+`Tunisia _2013_2020_2024_.dta`
 
-The public artifact contract is stable:
+Included survey waves: 2013, 2020, 2024. Raw firm-level microdata remain under
+`data/raw/wbes/`, which is ignored by Git and must not be committed.
 
-- `descriptive_estimates.csv`: wave-level aggregate evidence;
-- `sample_gate.csv`: effective sample and model eligibility;
-- `validation_report.csv`: model validation summaries;
-- `scenario_output.csv`: hypothetical public scenario outputs;
+Artifact contract:
+
+- `descriptive_estimates.csv`: wave-level weighted evidence;
+- `sample_gate.csv`: effective sample and model eligibility checks;
+- `validation_report.csv`: grouped validation diagnostics;
+- `scenario_output.csv`: illustrative scenario outputs calibrated on public-safe aggregates;
+- `data_audit.csv`: source and missingness audit;
 - `model_card.yml`: modelling status and prohibited interpretations.

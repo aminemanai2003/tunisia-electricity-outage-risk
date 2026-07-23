@@ -33,6 +33,8 @@ La population d'inference est celle de l'enquete WBES: entreprises privees forme
 
 Les donnees brutes WBES restent locales. Les artefacts publics sont agreges et non divulgants.
 
+La version actuelle utilise le fichier panel Tunisie WBES 2013-2020-2024 disponible localement. Le depot public ne contient que des sorties agregees: descriptifs par vague, controle d'echantillon, validation et scenarios.
+
 # 3. Contrat analytique
 
 Le modele suit la chaine:
@@ -76,6 +78,6 @@ Le pipeline cible `targets::tar_make()`. Le rendu public utilise uniquement des 
 
 # 9. Statut de la version publique
 
-La version publique du depot peut fonctionner avec des artefacts de demonstration. Ces chiffres servent a verifier l'architecture, les tests et le rendu Quarto. Ils ne doivent pas etre presentes comme resultats empiriques.
+La version publique du depot fonctionne avec des agregats produits localement a partir du panel WBES restreint. Les microdonnees restent exclues de Git.
 
-La version finale remplacera ces fichiers par des agregats non divulgants produits localement a partir des microdonnees WBES autorisees.
+Les resultats doivent rester presentes comme evidence d'enquete et scenarios illustratifs, pas comme preuve de faute, tarif commercial ou estimation d'indemnisation.

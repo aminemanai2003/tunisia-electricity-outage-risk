@@ -1,5 +1,5 @@
-profile_id,profile_label,turnover_tnd,claim_conversion_factor,deductible_tnd,limit_tnd,coinsurance,outage_stress,assumed_loss_ratio,expected_economic_loss_tnd,expected_scenario_payout_tnd
-manufacturing_20_employees,Manufacturing firm - 20 employees,500000,0.25,1000,25000,0.80,baseline,0.015,7500,700
-manufacturing_20_employees,Manufacturing firm - 20 employees,500000,0.50,5000,75000,1.00,moderate,0.020,10000,0
-services_50_employees,Services firm - 50 employees,1500000,0.25,1000,25000,0.80,baseline,0.015,22500,3700
-services_50_employees,Services firm - 50 employees,1500000,1.00,5000,75000,1.00,severe,0.030,45000,40000
+profile_id,profile_label,turnover_tnd,claim_conversion_factor,deductible_tnd,limit_tnd,coinsurance,outage_stress,calibration_wave,model_version,assumed_loss_ratio,expected_economic_loss_tnd,expected_scenario_payout_tnd
+manufacturing_20_employees,Manufacturing firm - 20 employees,500000,0.25,1000,25000,0.8,baseline,2024,wbes_panel_glm_chain_v0.2.0,0.00332,1660.71,0.0
+manufacturing_20_employees,Manufacturing firm - 20 employees,500000,0.5,5000,75000,1.0,moderate,2024,wbes_panel_glm_chain_v0.2.0,0.00498,2491.07,0.0
+services_50_employees,Services firm - 50 employees,1500000,0.25,1000,25000,0.8,baseline,2024,wbes_panel_glm_chain_v0.2.0,0.00332,4982.13,196.43
+services_50_employees,Services firm - 50 employees,1500000,1.0,5000,75000,1.0,severe,2024,wbes_panel_glm_chain_v0.2.0,0.0083,12455.33,7455.33

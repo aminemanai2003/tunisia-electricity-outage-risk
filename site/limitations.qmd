@@ -8,6 +8,8 @@ This project does not prove fault, liability or compensation eligibility. It doe
 
 The first version models self-reported economic losses for the WBES business population only. Real claim pricing would require event-level claims, policy exposure, contract wording, accepted/rejected status and repair or business-interruption amounts.
 
-## Demo-mode warning
+## Public-data boundary
 
-The public artifacts currently committed to the repository are demo outputs. They validate the pipeline shape and communication design. They must be replaced by disclosure-safe outputs from the restricted WBES pipeline before any LinkedIn post claims empirical findings.
+The repository publishes only aggregate artifacts generated from the restricted local WBES panel. It does not publish firm-level records, exact rare-cell breakdowns, raw sales, raw loss values, local download logs or credentials.
+
+The scenario outputs are calibrated to public-safe aggregates and remain illustrative. They should be read as actuarial communication examples, not as compensation amounts or insurance quotes.
