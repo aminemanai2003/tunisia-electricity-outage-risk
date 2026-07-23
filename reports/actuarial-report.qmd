@@ -6,8 +6,6 @@ date: today
 format:
   html:
     toc: true
-  pdf:
-    toc: true
 lang: fr
 ---
 
