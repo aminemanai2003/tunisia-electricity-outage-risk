@@ -11,7 +11,7 @@ lang: fr
 
 # Executive Summary
 
-This independent portfolio study asks whether electricity-interruption losses for formal Tunisian businesses can be modelled actuarially. The analysis is designed around the World Bank Enterprise Survey, with a transparent conditional model chain and explicit payout scenarios. It does not claim to estimate STEG liability, household damage, compensation eligibility or a commercial insurance premium.
+This independent study asks whether electricity-interruption losses for formal Tunisian businesses can be modelled actuarially. The analysis is designed around the World Bank Enterprise Survey, with a transparent conditional model chain and explicit payout scenarios. It does not claim to estimate STEG liability, household damage, compensation eligibility or a commercial insurance premium.
 
 # Resume executif
 

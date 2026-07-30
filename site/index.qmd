@@ -4,7 +4,7 @@ title: "Overview"
 
 # Tunisia Electricity-Interruption Risk
 
-Independent actuarial portfolio study on self-reported economic losses associated with electricity interruptions for formal Tunisian businesses.
+Independent actuarial study on self-reported economic losses associated with electricity interruptions for formal Tunisian businesses.
 
 ```{r}
 #| echo: false
@@ -21,7 +21,7 @@ data_audit <- readr::read_csv("../artifacts/public/data_audit.csv", show_col_typ
 - a conditional actuarial GLM chain;
 - transparent payout scenarios, not a commercial premium;
 - a documented AI challenger gate;
-- French/Tunisia-first communication with international readability.
+- reproducible reporting with clear public-data boundaries.
 
 ## Empirical evidence snapshot
 

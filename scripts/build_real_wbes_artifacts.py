@@ -273,7 +273,7 @@ def grouped_classifier_validation(data: pd.DataFrame, target: str) -> list[dict[
                 brier_score_loss(y, benchmark, sample_weight=weights),
                 5,
             ),
-            "interpretation": "Baseline using only the weighted portfolio prevalence.",
+                "interpretation": "Baseline using only the weighted sample prevalence.",
         },
     ]
     try:
@@ -427,45 +427,6 @@ Artifact contract:
     (PUBLIC_DIR / "README-results.md").write_text(text, encoding="utf-8")
 
 
-def write_launch_assets(descriptives: pd.DataFrame) -> None:
-    latest = descriptives.sort_values("survey_year").iloc[-1]
-    text = f"""# LinkedIn Launch Assets
-
-## Primary French post draft
-
-Peut-on modéliser actuariellement les pertes liées aux interruptions
-d'électricité pour les entreprises tunisiennes?
-
-J'ai construit un projet de portefeuille actuariel autour de cette question à
-partir des données World Bank Enterprise Surveys pour la Tunisie. La démarche
-est volontairement prudente: estimation pondérée par vague, chaîne actuarielle
-conditionnelle, validation groupée, scénarios de paiement explicites et limites
-très visibles.
-
-Exemple de résultat public-safe: dans la vague {int(latest['survey_year'])},
-le taux pondéré d'entreprises déclarant une coupure d'électricité est estimé à
-{latest['outage_rate_weighted']:.1%}. Les scénarios publiés restent
-illustratifs: ils ne sont ni un tarif commercial, ni une preuve de faute, ni
-une estimation d'indemnisation réelle.
-
-Stack: R/targets pour l'architecture actuarielle, Python pour générer les
-agrégats locaux depuis le fichier Stata WBES, Quarto, GitHub Actions et GitHub
-Pages.
-
-Independent portfolio study; not affiliated with STEG, the World Bank or an
-insurer.
-
-## Short English paragraph
-
-This is an actuarial portfolio project on self-reported economic losses
-associated with electricity interruptions for formal Tunisian businesses. It
-uses restricted WBES microdata locally and publishes only disclosure-safe
-aggregate artifacts. The goal is disciplined actuarial modelling, not a
-commercial tariff or a compensation claim.
-"""
-    (PUBLIC_DIR / "launch_assets.md").write_text(text, encoding="utf-8")
-
-
 def write_model_card(panel_path: Path, df: pd.DataFrame) -> None:
     model_card = {
         "project": "tunisia-electricity-interruption-risk",
@@ -475,7 +436,7 @@ def write_model_card(panel_path: Path, df: pd.DataFrame) -> None:
         "source_file": panel_path.name,
         "survey_waves": [int(y) for y in sorted(df["survey_year"].dropna().unique())],
         "population": "Formal Tunisian establishments covered by the World Bank Enterprise Surveys panel.",
-        "model_purpose": "Portfolio demonstration of outage occurrence, loss likelihood and illustrative payout scenarios.",
+        "model_purpose": "Actuarial demonstration of outage occurrence, loss likelihood and illustrative payout scenarios.",
         "not_for": [
             "commercial insurance tariff",
             "legal liability claim",
@@ -504,7 +465,6 @@ def main() -> None:
     audit.to_csv(PUBLIC_DIR / "data_audit.csv", index=False)
     write_model_card(panel_path, df)
     write_readme_results(panel_path, df)
-    write_launch_assets(descriptive)
 
     print(f"Loaded {len(df)} rows from {panel_path}")
     print(f"Wrote public aggregate artifacts to {PUBLIC_DIR}")

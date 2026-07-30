@@ -9,7 +9,7 @@ survey_waves:
 - 2024
 population: Formal Tunisian establishments covered by the World Bank Enterprise Surveys
   panel.
-model_purpose: Portfolio demonstration of outage occurrence, loss likelihood and illustrative
+model_purpose: Actuarial demonstration of outage occurrence, loss likelihood and illustrative
   payout scenarios.
 not_for:
 - commercial insurance tariff
