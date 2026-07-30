@@ -66,15 +66,48 @@ Les resultats finaux doivent separer:
 - incertitude predictive;
 - limites liees aux donnees auto-declarees.
 
-# 7. Limites
+# 7. Projection et provisionnement conditionnels
+
+Le ratio de perte pondere observe en 2024 sert d'ancrage a trois trajectoires 2026-2030: continuite centrale, deterioration adverse et stress severe. Pour chaque annee:
+
+$$
+\text{Provision de pilotage}_t =
+\text{exposition}_t \times
+\text{ratio de perte conditionnel}_t \times
+(1 + \text{marge de prudence})
+$$
+
+Cette approche rend visibles les hypotheses de croissance, de stress et de prudence. Elle constitue un outil de planification actuarielle et de stress testing, pas une prevision certaine ni une provision comptable.
+
+```{r}
+#| echo: false
+#| message: false
+provision_projection <- readr::read_csv(
+  "../artifacts/public/provision_projection.csv",
+  show_col_types = FALSE
+)
+provision_summary <- provision_projection |>
+  dplyr::filter(projection_year %in% c(2026, 2030)) |>
+  dplyr::select(
+    scenario_label,
+    projection_year,
+    portfolio_exposure_tnd,
+    expected_loss_ratio,
+    expected_economic_loss_tnd,
+    risk_adjusted_provision_tnd
+  )
+knitr::kable(provision_summary, digits = 4)
+```
+
+# 8. Limites
 
 Cette etude ne prouve pas une faute de STEG et ne mesure pas les dommages aux appareils des menages. Une phase assurantielle complete necessiterait des donnees de sinistres, d'exposition, de contrats et de gestion.
 
-# 8. Reproductibilite
+# 9. Reproductibilite
 
 Le pipeline cible `targets::tar_make()`. Le rendu public utilise uniquement des artefacts non divulgants sous `artifacts/public/`.
 
-# 9. Statut de la version publique
+# 10. Statut de la version publique
 
 La version publique du depot fonctionne avec des agregats produits localement a partir du panel WBES restreint. Les microdonnees restent exclues de Git.
 

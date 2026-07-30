@@ -48,6 +48,24 @@ write_demo_artifacts <- function(public_artifact_dir = file.path("artifacts", "p
   models <- fit_conditional_models(analysis_sample, gate)
   validation <- validate_conditional_models(models, analysis_sample)
   scenarios <- compute_scenario_outputs(models, default_scenario_grid())
+  assumptions <- readr::read_csv(
+    file.path(public_artifact_dir, "projection_assumptions.csv"),
+    show_col_types = FALSE
+  )
+  calibration <- calibrate_latest_loss_ratio(analysis_sample)
+  provisions <- build_provision_projection(
+    calibration_loss_ratio = calibration$calibration_loss_ratio,
+    calibration_year = calibration$calibration_year,
+    assumptions = assumptions,
+    model_version = models$model_version
+  )
 
-  write_public_artifacts(descriptives, gate, validation, scenarios, public_artifact_dir)
+  write_public_artifacts(
+    descriptives,
+    gate,
+    validation,
+    scenarios,
+    provisions,
+    public_artifact_dir
+  )
 }

@@ -25,6 +25,7 @@ source("R/fit_ml_challenger.R")
 source("R/model_gate.R")
 source("R/payout.R")
 source("R/simulate_pricing.R")
+source("R/provisioning.R")
 source("R/validate_models.R")
 source("R/public_artifacts.R")
 
@@ -42,11 +43,26 @@ list(
   tar_target(validation_report, validate_conditional_models(actuarial_models, analysis_sample)),
   tar_target(scenario_grid, default_scenario_grid()),
   tar_target(scenario_output, compute_scenario_outputs(actuarial_models, scenario_grid)),
+  tar_target(
+    projection_assumptions,
+    readr::read_csv("artifacts/public/projection_assumptions.csv", show_col_types = FALSE)
+  ),
+  tar_target(projection_calibration, calibrate_latest_loss_ratio(analysis_sample)),
+  tar_target(
+    provision_projection,
+    build_provision_projection(
+      calibration_loss_ratio = projection_calibration$calibration_loss_ratio,
+      calibration_year = projection_calibration$calibration_year,
+      assumptions = projection_assumptions,
+      model_version = actuarial_models$model_version %||% "conditional_glm_v0.1.0"
+    )
+  ),
   tar_target(public_artifacts, write_public_artifacts(
     descriptive_estimates,
     sample_gate,
     validation_report,
     scenario_output,
+    provision_projection,
     config$public_artifact_dir
   ))
 )

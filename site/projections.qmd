@@ -1,0 +1,111 @@
+---
+title: "Projection & Provision"
+---
+
+# Forward-looking loss provisions
+
+This module translates the latest observed survey-weighted loss ratio into conditional 2026–2030 planning scenarios. It answers:
+
+> What annual provision could an illustrative business portfolio consider if electricity-interruption loss conditions remain stable or deteriorate?
+
+It is an actuarial **scenario projection**, not a claim that the future has been predicted. The three WBES waves are sufficient for useful calibration and stress testing, but not for a reliable time-series forecast.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+projection <- readr::read_csv(
+  "../artifacts/public/provision_projection.csv",
+  show_col_types = FALSE
+)
+assumptions <- readr::read_csv(
+  "../artifacts/public/projection_assumptions.csv",
+  show_col_types = FALSE
+)
+```
+
+## Calculation
+
+For projection year \(t\):
+
+$$
+\text{Expected loss ratio}_t =
+\text{2024 calibrated ratio}
+\times \text{initial stress}
+\times (1 + \text{annual risk trend})^{t-2024}
+$$
+
+$$
+\text{Planning provision}_t =
+\text{portfolio exposure}_t
+\times \text{expected loss ratio}_t
+\times (1 + \text{prudence margin})
+$$
+
+The 2024 calibration ratio is 0.332% of annual turnover. The illustrative portfolio starts with TND 10 million of turnover exposure in 2026.
+
+## Assumptions
+
+```{r}
+#| echo: false
+display_assumptions <- assumptions |>
+  dplyr::transmute(
+    Scenario = scenario_label,
+    `2026 exposure (TND)` = portfolio_exposure_tnd_2026,
+    `Exposure growth` = scales::percent(annual_exposure_growth, accuracy = 0.1),
+    `Initial stress` = initial_risk_stress,
+    `Annual risk trend` = scales::percent(annual_risk_trend, accuracy = 0.1),
+    `Prudence margin` = scales::percent(prudence_margin, accuracy = 0.1)
+  )
+knitr::kable(display_assumptions, format.args = list(big.mark = ","))
+```
+
+## Annual risk-adjusted provision
+
+```{r}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5
+ggplot2::ggplot(
+  projection,
+  ggplot2::aes(
+    x = projection_year,
+    y = risk_adjusted_provision_tnd,
+    colour = scenario_label
+  )
+) +
+  ggplot2::geom_line(linewidth = 1.1) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_y_continuous(labels = scales::label_number(big.mark = ",")) +
+  ggplot2::scale_x_continuous(breaks = 2026:2030) +
+  ggplot2::labs(
+    x = NULL,
+    y = "Risk-adjusted planning provision (TND)",
+    colour = "Scenario"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+```{r}
+#| echo: false
+summary_projection <- projection |>
+  dplyr::filter(projection_year %in% c(2026, 2030)) |>
+  dplyr::transmute(
+    Scenario = scenario_label,
+    Year = projection_year,
+    `Expected loss rate` = scales::percent(expected_loss_ratio, accuracy = 0.001),
+    `Expected loss (TND)` = expected_economic_loss_tnd,
+    `Provision rate` = scales::percent(risk_adjusted_provision_rate, accuracy = 0.001),
+    `Planning provision (TND)` = risk_adjusted_provision_tnd
+  )
+knitr::kable(summary_projection, format.args = list(big.mark = ","))
+```
+
+## How to read the output
+
+- **Expected economic loss** applies the conditional loss ratio to portfolio exposure.
+- **Risk-adjusted planning provision** adds an explicit prudence margin.
+- **Cumulative provision** is the sum of annual planning amounts; it is not a balance-sheet reserve.
+- The adverse and severe paths are stress tests selected by assumption, not confidence intervals.
+
+Actual reserving or pricing would require claims, policy terms, exposure history and a formal reserving basis.

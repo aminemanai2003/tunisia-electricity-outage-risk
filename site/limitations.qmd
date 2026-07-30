@@ -13,3 +13,7 @@ The first version models self-reported economic losses for the WBES business pop
 The repository publishes only aggregate artifacts generated from the restricted local WBES panel. It does not publish firm-level records, exact rare-cell breakdowns, raw sales, raw loss values, local download logs or credentials.
 
 The scenario outputs are calibrated to public-safe aggregates and remain illustrative. They should be read as actuarial communication examples, not as compensation amounts or insurance quotes.
+
+## Projection boundary
+
+The 2026-2030 paths are conditional stress scenarios, not statistical forecasts. Their risk trends and prudence margins are explicit judgemental assumptions. The resulting planning provisions are not IFRS 17 technical provisions, Solvency II best estimates, booked reserves or recommended insurance prices.

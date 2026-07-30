@@ -22,4 +22,9 @@ The GLM remains the published model unless a challenger improves weighted Brier 
 2. Per-wave descriptive estimates for the WBES population.
 3. Group-aware validation for model-based predictions.
 4. Payout monotonicity tests for the scenario transform.
-5. Public disclosure scan before publication.
+5. Provision monotonicity and assumption-contract tests.
+6. Public disclosure scan before publication.
+
+## Forward-looking module
+
+The projection module anchors on the latest survey-weighted unconditional loss ratio and applies disclosed stress, exposure-growth and prudence assumptions. It is scenario analysis rather than time-series forecasting: three irregular survey waves do not identify a credible future trend by themselves.

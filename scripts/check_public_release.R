@@ -39,7 +39,15 @@ if (length(violations) > 0) {
 required_artifacts <- file.path(
   "artifacts",
   "public",
-  c("descriptive_estimates.csv", "sample_gate.csv", "validation_report.csv", "scenario_output.csv", "model_card.yml")
+  c(
+    "descriptive_estimates.csv",
+    "sample_gate.csv",
+    "validation_report.csv",
+    "scenario_output.csv",
+    "projection_assumptions.csv",
+    "provision_projection.csv",
+    "model_card.yml"
+  )
 )
 
 missing_artifacts <- required_artifacts[!file.exists(required_artifacts)]

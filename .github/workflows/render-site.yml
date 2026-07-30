@@ -23,7 +23,7 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          packages: any::testthat, any::checkmate, any::dplyr, any::readr, any::tibble, any::tidyr, any::ggplot2, any::survey, any::targets, any::yaml, any::jsonlite, any::haven, any::knitr, any::rmarkdown, any::lubridate, any::purrr, any::rlang
+          packages: any::testthat, any::checkmate, any::dplyr, any::readr, any::tibble, any::tidyr, any::ggplot2, any::scales, any::survey, any::targets, any::yaml, any::jsonlite, any::haven, any::knitr, any::rmarkdown, any::lubridate, any::purrr, any::rlang
       - name: Run unit tests
         run: Rscript -e 'testthat::test_dir("tests/testthat")'
       - name: Check public release boundary

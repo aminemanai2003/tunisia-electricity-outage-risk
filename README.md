@@ -22,10 +22,11 @@ The six-week core is intentionally disciplined:
 - per-wave survey-weighted descriptive evidence;
 - conditional model chain: `P(outage) * P(loss > 0 | outage) * E(loss ratio | loss > 0, outage)`;
 - explicit payout scenario mapping with deductible, limit, coinsurance and claim-conversion sensitivity;
+- conditional 2026-2030 loss projections with central, adverse and severe planning provisions;
 - Quarto report and static project site;
 - optional AI challenger only after sample-size and calibration gates.
 
-Shiny, firm-level climate predictors, claim pricing, reserving and capital modelling are deferred until the evidence supports them.
+Shiny, firm-level climate predictors, claim pricing, formal insurance reserving and capital modelling are deferred until the evidence supports them.
 
 ## Quick start
 
@@ -45,6 +46,8 @@ The repository contains the reproducible architecture, data contracts, modelling
 The committed CSVs under `artifacts/public/` are aggregate outputs generated locally from the restricted Tunisia WBES 2013-2020-2024 panel file. The raw microdata stay under `data/raw/wbes/`, which is ignored by Git.
 
 Because R and Quarto are not installed on the current Windows workstation, `scripts/build_real_wbes_artifacts.py` is provided as a reproducible local bridge for generating public artifacts from the Stata file. The core project architecture remains R/targets-first for actuarial readability.
+
+The forward-looking module is assumption-driven stress testing calibrated on the 2024 weighted expected loss ratio. It does not present three irregular survey waves as a time-series forecast, and its risk-adjusted amounts are planning provisions rather than booked insurance reserves.
 
 The current repository is intentionally honest about scope: it contains real aggregate WBES evidence for the study, but it does not claim legal liability, household device-damage estimation or a commercial tariff.
 

@@ -33,7 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = REPO_ROOT / "data" / "raw" / "wbes"
 PUBLIC_DIR = REPO_ROOT / "artifacts" / "public"
 MISSING_CODES = {-9, -8, -7, -6, -5, -4, -3, -2, -1}
-MODEL_VERSION = "wbes_panel_glm_chain_v0.2.0"
+MODEL_VERSION = "wbes_panel_glm_chain_v0.3.0"
 
 
 @dataclass(frozen=True)
@@ -374,6 +374,91 @@ def build_scenario_output(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def build_provision_projection(df: pd.DataFrame) -> pd.DataFrame:
+    """Build conditional planning provisions from the latest weighted loss ratio.
+
+    The paths are deliberately assumption-driven. Three survey waves do not
+    support a defensible time-series forecast, so this output must never be
+    presented as a predicted future or as a booked insurance reserve.
+    """
+    assumptions = pd.read_csv(PUBLIC_DIR / "projection_assumptions.csv")
+    latest_year = int(df["survey_year"].dropna().max())
+    latest = df[df["survey_year"].eq(latest_year)]
+    calibration_ratio = weighted_mean(
+        latest["loss_ratio_pct"].fillna(0) / 100,
+        latest["survey_weight"],
+    )
+    if not np.isfinite(calibration_ratio) or calibration_ratio < 0:
+        raise ValueError("A finite non-negative calibration loss ratio is required.")
+
+    required = {
+        "scenario",
+        "scenario_label",
+        "portfolio_exposure_tnd_2026",
+        "annual_exposure_growth",
+        "initial_risk_stress",
+        "annual_risk_trend",
+        "prudence_margin",
+        "projection_start_year",
+        "projection_end_year",
+    }
+    missing = required.difference(assumptions.columns)
+    if missing:
+        raise ValueError(f"Missing projection assumption fields: {sorted(missing)}")
+    if assumptions["scenario"].duplicated().any():
+        raise ValueError("Projection scenario names must be unique.")
+
+    rows: list[dict[str, object]] = []
+    for assumption in assumptions.to_dict(orient="records"):
+        cumulative_provision = 0.0
+        for year in range(
+            int(assumption["projection_start_year"]),
+            int(assumption["projection_end_year"]) + 1,
+        ):
+            exposure_step = year - int(assumption["projection_start_year"])
+            risk_step = year - latest_year
+            exposure = float(assumption["portfolio_exposure_tnd_2026"]) * (
+                1 + float(assumption["annual_exposure_growth"])
+            ) ** exposure_step
+            expected_loss_ratio = (
+                calibration_ratio
+                * float(assumption["initial_risk_stress"])
+                * (1 + float(assumption["annual_risk_trend"])) ** risk_step
+            )
+            expected_loss = exposure * expected_loss_ratio
+            provision = expected_loss * (1 + float(assumption["prudence_margin"]))
+            cumulative_provision += provision
+
+            rows.append(
+                {
+                    "scenario": assumption["scenario"],
+                    "scenario_label": assumption["scenario_label"],
+                    "projection_year": year,
+                    "calibration_year": latest_year,
+                    "model_version": MODEL_VERSION,
+                    "portfolio_exposure_tnd": round(exposure, 2),
+                    "calibration_loss_ratio": round(calibration_ratio, 6),
+                    "initial_risk_stress": assumption["initial_risk_stress"],
+                    "annual_risk_trend": assumption["annual_risk_trend"],
+                    "annual_exposure_growth": assumption["annual_exposure_growth"],
+                    "expected_loss_ratio": round(expected_loss_ratio, 6),
+                    "expected_economic_loss_tnd": round(expected_loss, 2),
+                    "prudence_margin": assumption["prudence_margin"],
+                    "risk_adjusted_provision_rate": round(
+                        expected_loss_ratio * (1 + float(assumption["prudence_margin"])),
+                        6,
+                    ),
+                    "risk_adjusted_provision_tnd": round(provision, 2),
+                    "cumulative_provision_tnd": round(cumulative_provision, 2),
+                    "interpretation": (
+                        "Conditional planning scenario; not a statistical forecast "
+                        "or booked insurance reserve."
+                    ),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def build_data_audit(df: pd.DataFrame, panel_path: Path) -> pd.DataFrame:
     fields = [
         "survey_year",
@@ -421,6 +506,8 @@ Artifact contract:
 - `sample_gate.csv`: effective sample and model eligibility checks;
 - `validation_report.csv`: grouped validation diagnostics;
 - `scenario_output.csv`: illustrative scenario outputs calibrated on public-safe aggregates;
+- `projection_assumptions.csv`: explicit forward-looking scenario assumptions;
+- `provision_projection.csv`: conditional 2026-2030 economic-loss and planning provisions;
 - `data_audit.csv`: source and missingness audit;
 - `model_card.yml`: modelling status and prohibited interpretations.
 """
@@ -436,14 +523,23 @@ def write_model_card(panel_path: Path, df: pd.DataFrame) -> None:
         "source_file": panel_path.name,
         "survey_waves": [int(y) for y in sorted(df["survey_year"].dropna().unique())],
         "population": "Formal Tunisian establishments covered by the World Bank Enterprise Surveys panel.",
-        "model_purpose": "Actuarial demonstration of outage occurrence, loss likelihood and illustrative payout scenarios.",
+        "model_purpose": (
+            "Actuarial demonstration of outage occurrence, loss likelihood, "
+            "illustrative payouts and conditional planning provisions."
+        ),
         "not_for": [
             "commercial insurance tariff",
             "legal liability claim",
             "household device-damage compensation",
             "STEG operational attribution",
+            "certain future-loss prediction",
+            "booked insurance reserve",
         ],
-        "public_outputs": "Aggregate/descriptive and scenario artifacts only.",
+        "projection_status": (
+            "Assumption-driven 2026-2030 conditional scenarios calibrated on the "
+            "2024 weighted expected loss ratio; not a fitted time-series forecast."
+        ),
+        "public_outputs": "Aggregate/descriptive, payout and provisioning scenario artifacts only.",
     }
     (PUBLIC_DIR / "model_card.yml").write_text(yaml.safe_dump(model_card, sort_keys=False), encoding="utf-8")
 
@@ -456,12 +552,14 @@ def main() -> None:
     sample_gate = build_sample_gate(df)
     validation = build_validation_report(df)
     scenarios = build_scenario_output(df)
+    provisions = build_provision_projection(df)
     audit = build_data_audit(df, panel_path)
 
     descriptive.to_csv(PUBLIC_DIR / "descriptive_estimates.csv", index=False)
     sample_gate.to_csv(PUBLIC_DIR / "sample_gate.csv", index=False)
     validation.to_csv(PUBLIC_DIR / "validation_report.csv", index=False)
     scenarios.to_csv(PUBLIC_DIR / "scenario_output.csv", index=False)
+    provisions.to_csv(PUBLIC_DIR / "provision_projection.csv", index=False)
     audit.to_csv(PUBLIC_DIR / "data_audit.csv", index=False)
     write_model_card(panel_path, df)
     write_readme_results(panel_path, df)

@@ -1,5 +1,5 @@
 project: tunisia-electricity-interruption-risk
-version: wbes_panel_glm_chain_v0.2.0
+version: wbes_panel_glm_chain_v0.3.0
 data_status: restricted_wbes_panel_loaded_locally
 raw_microdata_publication: prohibited
 source_file: Tunisia _2013_2020_2024_.dta
@@ -9,11 +9,16 @@ survey_waves:
 - 2024
 population: Formal Tunisian establishments covered by the World Bank Enterprise Surveys
   panel.
-model_purpose: Actuarial demonstration of outage occurrence, loss likelihood and illustrative
-  payout scenarios.
+model_purpose: Actuarial demonstration of outage occurrence, loss likelihood, illustrative
+  payouts and conditional planning provisions.
 not_for:
 - commercial insurance tariff
 - legal liability claim
 - household device-damage compensation
 - STEG operational attribution
-public_outputs: Aggregate/descriptive and scenario artifacts only.
+- certain future-loss prediction
+- booked insurance reserve
+projection_status: Assumption-driven 2026-2030 conditional scenarios calibrated on
+  the 2024 weighted expected loss ratio; not a fitted time-series forecast.
+public_outputs: Aggregate/descriptive, payout and provisioning scenario artifacts
+  only.

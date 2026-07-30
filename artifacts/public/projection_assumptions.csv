@@ -1,0 +1,4 @@
+scenario,scenario_label,portfolio_exposure_tnd_2026,annual_exposure_growth,initial_risk_stress,annual_risk_trend,prudence_margin,projection_start_year,projection_end_year
+central,Central continuity,10000000,0.02,1.00,0.00,0.10,2026,2030
+adverse,Adverse deterioration,10000000,0.02,1.25,0.03,0.25,2026,2030
+severe,Severe stress,10000000,0.02,1.75,0.05,0.40,2026,2030

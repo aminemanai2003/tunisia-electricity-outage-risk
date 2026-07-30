@@ -18,6 +18,8 @@ website:
         text: Methodology
       - href: site/scenarios.qmd
         text: Scenarios
+      - href: site/projections.qmd
+        text: Projection & Provision
       - href: site/limitations.qmd
         text: Limits
     right:

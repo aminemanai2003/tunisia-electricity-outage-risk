@@ -14,5 +14,7 @@ Artifact contract:
 - `sample_gate.csv`: effective sample and model eligibility checks;
 - `validation_report.csv`: grouped validation diagnostics;
 - `scenario_output.csv`: illustrative scenario outputs calibrated on public-safe aggregates;
+- `projection_assumptions.csv`: explicit forward-looking scenario assumptions;
+- `provision_projection.csv`: conditional 2026-2030 economic-loss and planning provisions;
 - `data_audit.csv`: source and missingness audit;
 - `model_card.yml`: modelling status and prohibited interpretations.

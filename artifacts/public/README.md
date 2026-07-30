@@ -7,6 +7,7 @@ Allowed examples:
 - aggregated descriptive estimates by wave or broad category;
 - model cards and validation summaries;
 - scenario grids with hypothetical profiles;
+- explicit projection assumptions and aggregated planning provisions;
 - charts and tables that cannot identify establishments.
 
 Forbidden examples:
