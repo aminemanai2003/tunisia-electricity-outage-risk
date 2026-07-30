@@ -4,8 +4,6 @@ Independent actuarial study on self-reported economic losses associated with ele
 
 Site: https://aminemanai2003.github.io/tunisia-electricity-outage-risk/
 
-The main report is written in French, with an English executive summary and a bilingual README for broader readability.
-
 ## Project question
 
 Can electricity-interruption losses for formal Tunisian businesses be modelled actuarially?
@@ -40,12 +38,6 @@ targets::tar_make()
 
 Raw WBES microdata must be downloaded manually from the World Bank Microdata Library and placed under `data/raw/`. Restricted raw data must never be committed.
 
-## Francais
-
-Ce projet analyse les pertes economiques auto-declarees liees aux interruptions d'electricite pour les entreprises tunisiennes formelles. L'objectif est de montrer une demarche actuarielle propre: donnees, hypotheses, validation, limites et communication professionnelle.
-
-Le rapport principal sera en francais, avec un resume executif en anglais.
-
 ## Current implementation status
 
 The repository contains the reproducible architecture, data contracts, modelling functions, payout logic, report/site shells, tests, real public-safe aggregate artifacts, CI and GitHub Pages deployment.
@@ -53,14 +45,6 @@ The repository contains the reproducible architecture, data contracts, modelling
 The committed CSVs under `artifacts/public/` are aggregate outputs generated locally from the restricted Tunisia WBES 2013-2020-2024 panel file. The raw microdata stay under `data/raw/wbes/`, which is ignored by Git.
 
 Because R and Quarto are not installed on the current Windows workstation, `scripts/build_real_wbes_artifacts.py` is provided as a reproducible local bridge for generating public artifacts from the Stata file. The core project architecture remains R/targets-first for actuarial readability.
-
-## Suggested reading path
-
-1. Read this README.
-2. Open the static site.
-3. Scan the methodology and limitations pages.
-4. Review the report shell and public artifact contract.
-5. Inspect the R functions and tests.
 
 The current repository is intentionally honest about scope: it contains real aggregate WBES evidence for the study, but it does not claim legal liability, household device-damage estimation or a commercial tariff.
 
